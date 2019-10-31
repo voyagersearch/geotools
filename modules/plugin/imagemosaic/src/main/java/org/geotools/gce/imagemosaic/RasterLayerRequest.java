@@ -140,6 +140,12 @@ public class RasterLayerRequest {
 
     private final Map<String, List> requestedAdditionalDomains = new HashMap<>();
 
+    /**
+     * Flag specifying whether granules use an indexed color model. True == definitely yes False == definitely no null
+     * == unknown
+     */
+    private Boolean indexedColorModel = null;
+
     // the bands parameter define the order and which bands should be returned
     private int[] bands;
 
@@ -910,6 +916,11 @@ public class RasterLayerRequest {
         if (name.equals(AbstractGridFormat.RESCALE_PIXELS.getName())) {
             rescalingEnabled = Boolean.TRUE.equals(param.getValue());
         }
+
+        if (name.equals(ImageMosaicFormat.INDEXED.getName())) {
+            indexedColorModel = (Boolean) param.getValue();
+            return;
+        }
     }
 
     /** @return the accurateResolution */
@@ -1051,6 +1062,14 @@ public class RasterLayerRequest {
 
     public void setSetRoiProperty(boolean setRoiProperty) {
         this.setRoiProperty = setRoiProperty;
+    }
+
+    public Boolean getIndexedColorModel() {
+        return indexedColorModel;
+    }
+
+    public void setIndexedColorModel(Boolean indexedColorModel) {
+        this.indexedColorModel = indexedColorModel;
     }
 
     @Override
